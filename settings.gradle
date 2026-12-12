@@ -1,0 +1,19 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Shared cache in Środowiska — never C:\Users
+        def envRoot = System.getenv('PACZKAHUB_ENV_ROOT') ?: 'D:/Users/Admin/Środowiska'
+        maven { url = uri("${envRoot}/Maven/repository") }
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'PaczkaHub'
+include ':app'

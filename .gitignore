@@ -1,0 +1,16 @@
+/build/
+/app/build/
+/.gradle/
+/local.properties
+/*.apk
+/*.zip
+*.jks
+*.keystore
+signing.properties
+
+**/node_modules/
+**/dist/
+**/.wrangler/
+.dev.vars*
+.env*
+*probe-config*.json

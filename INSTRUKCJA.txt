@@ -1,0 +1,33 @@
+﻿PACZKAHUB – poprawka adresów odbioru
+Baza robocza: Wspólne/PaczkaHub-1.6.1-pelny-kod-zrodlowy.
+Trzy podmieniane pliki przed poprawką zweryfikowano bajt po bajcie z aktualnymi plikami Dropbox; są identyczne z wydaniem GROK 09:31.
+
+INSTALACJA
+1. Zrób kopię katalogu swojego projektu.
+2. Rozpakuj ZIP do katalogu:
+   E:\Programy\Dropbox\Wszystko\Prace\Tomek\Python\PaczkaHub\Wspólne\PaczkaHub-1.6.1-pelny-kod-zrodlowy
+   (obok app i build.cmd).
+3. Zastąp trzy istniejące pliki Java, a PickupPointInfo.java dodaj jako nowy.
+4. Zbuduj APK dotychczasowym skryptem build.cmd, zachowując konfigurację i podpis.
+5. Zainstaluj jako aktualizację, bez odinstalowania aplikacji.
+6. Ustawienia -> Przeanalizuj ponownie wiadomości -> wybierz konto -> 7 lub 30 dni -> Uruchom.
+   Następnie uruchom synchronizację z listy przesyłek (tak działa istniejąca funkcja resetu checkpointu).
+
+PLIKI
+app/src/main/java/pl/paczkahub/mail/MailParser.java – nagłówki PaczkoPunkt, Paczkomat, punkt/miejsce odbioru; dłuższy opis.
+app/src/main/java/pl/paczkahub/PackageDetailActivity.java – adres w nagłówku, punkt nad QR, właściwa nazwa, nawigacja, brak licznika dla zakończonych.
+app/src/main/java/pl/paczkahub/ui/ParcelAdapter.java – miejsce odbioru na rozwiniętej liście aktywnych paczek.
+app/src/main/java/pl/paczkahub/util/PickupPointInfo.java – NOWY plik, formatowanie adresu, typu punktu i opisu.
+
+Nie zmienia schematu bazy, algorytmu QR, konfiguracji Gmail ani serwera.
+Adres, nazwa i godziny pozostają w istniejącym polu pickupPoint, formatowane w interfejsie.
+Mapy dostępne po rozpoznaniu adresu z kodem pocztowym; dla samego identyfikatora punktu aplikacja nie zgaduje adresu.
+Ręcznie nadpisane pola punktu odbioru są nadal chronione przez istniejącą politykę scalania.
+
+TESTY
+Przeprowadzono 7 programów testowych Java (6 istniejących + 1 nowy na podstawie układu powiadomień). Wszystkie przeszły.
+Nie budowano całego APK, nie sprawdzano interfejsu na emulatorze/telefonie: brak kompletnego środowiska Android/Gradle.
+Nowy test regresyjny (opcjonalny, do katalogu tests): PickupAddressPatchTest.java.
+
+Zakres: tylko poprawka adresów i UI. Nie realizuje całego raportu z 08.12.2026, w tym AI, deduplikacji, migracji bazy i ochrony przed nadpisaniem krótszym adresem.
+Testy powtórzono po anonimizacji numerów przesyłek (Java, TZ=Europe/Warsaw).

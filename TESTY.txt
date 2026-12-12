@@ -1,0 +1,22 @@
+--- TestPickup110 ---
+OK PaczkaHub 1.0.10 pickup tests
+--- TestPickup111 ---
+OK PaczkaHub 1.0.11 pickup deadline tests
+--- TestParser ---
+OK INPOST 123456789012345678901234 READY_FOR_PICKUP
+OK DPD 12345678901234 OUT_FOR_DELIVERY
+OK ALLEGRO_ONE AD1234567890 READY_FOR_PICKUP
+OK UPS 1Z999AA10123456784 DELIVERED
+OK POCZTEX RR123456789PL IN_TRANSIT
+OK courier pickup -> SHIPPED
+--- TestParser107 ---
+multi status=READY_FOR_PICKUP
+OK TestParser107
+--- TestParser108 ---
+OK TestParser108
+--- TestParser109 ---
+OK PaczkaHub 1.0.9 parser tests
+--- PickupAddressPatchTest ---
+OK: InPost point, ORLEN partner, HTML, original code, missing address, locker, re-import
+
+Java JVM, TZ=Europe/Warsaw. Full Android build not performed.

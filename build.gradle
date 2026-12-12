@@ -1,0 +1,11 @@
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
+}
+
+def environmentRoot = System.getenv('PACZKAHUB_ENV_ROOT') ?: 'D:/Users/Admin/Środowiska'
+def projectKey = java.security.MessageDigest.getInstance('SHA-256')
+        .digest(rootDir.canonicalPath.getBytes('UTF-8')).encodeHex().toString().substring(0, 12)
+def outputRoot = System.getenv('PACZKAHUB_BUILD_ROOT') ?: "${environmentRoot}/PaczkaHub/projects/${projectKey}"
+allprojects {
+    layout.buildDirectory = file("${outputRoot}/build/${project.name}")
+}
